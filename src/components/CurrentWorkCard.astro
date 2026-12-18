@@ -4,11 +4,10 @@ import type { CurrentProject } from '../data/profile';
 
 interface Props {
   project: CurrentProject;
-  index: number;
+  index?: number;
 }
 
-const { project, index } = Astro.props;
-const plateNumber = String(index + 1).padStart(2, '0');
+const { project } = Astro.props;
 ---
 
 <article class="specimen-plate flex flex-col">
@@ -16,7 +15,7 @@ const plateNumber = String(index + 1).padStart(2, '0');
   <div class="flex items-center justify-between gap-2 border-b border-[var(--color-rule)] bg-[var(--color-mineral-alt)] px-[13px] py-[5.5px] font-mono text-[10px] uppercase tracking-[0.06em]">
     <span class="inline-flex items-center gap-[7px] font-medium text-[var(--color-ink)] shrink-0">
       <span aria-hidden="true" class="inline-block h-[5.5px] w-[5.5px] bg-[var(--color-accent)]" />
-      ACTIVE {plateNumber}
+      ACTIVE
     </span>
     <span class="text-[var(--color-meta)] truncate">{project.category}</span>
   </div>

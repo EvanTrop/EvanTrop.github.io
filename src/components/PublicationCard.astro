@@ -4,11 +4,10 @@ import type { Publication } from '../data/publications';
 
 interface Props {
   publication: Publication;
-  index: number;
+  index?: number;
 }
 
-const { publication, index } = Astro.props;
-const plateNumber = String(index + 1).padStart(2, '0');
+const { publication } = Astro.props;
 const summaryId = `pub-summary-${publication.id}`;
 ---
 
@@ -23,9 +22,9 @@ const summaryId = `pub-summary-${publication.id}`;
         alt={publication.title}
         variant="thumbnail"
       />
-      <div class="flex items-center justify-between font-mono text-[9.5px] uppercase tracking-[0.06em] text-[var(--color-meta)]">
-        <span><span class="text-[var(--color-accent)] font-medium">{plateNumber}</span> / FIG</span>
-        <span class="truncate sm:max-w-[122px] text-right">{publication.category.split('·')[0].trim()}</span>
+      <div class="flex items-center gap-1.5 font-mono text-[9.5px] uppercase tracking-[0.06em] text-[var(--color-meta)]">
+        <span aria-hidden="true" class="inline-block h-[4.5px] w-[4.5px] shrink-0 bg-[var(--color-accent)]" />
+        <span class="truncate">{publication.category.split('·')[0].trim()}</span>
       </div>
     </div>
 
