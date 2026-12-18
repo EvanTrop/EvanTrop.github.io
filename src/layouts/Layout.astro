@@ -10,7 +10,7 @@ interface Props {
 const { title, socialTitle, description } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const ogImage = new URL(`${base}images/og-card.png`, Astro.site);
+const ogImage = new URL(`${base}images/og-card.png?v=2`, Astro.site);
 const ogImageAlt = 'Evan Trop — Machine Learning and Computational Genomics at Carnegie Mellon University';
 ---
 
