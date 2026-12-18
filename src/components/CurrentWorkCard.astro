@@ -1,0 +1,57 @@
+---
+import ProjectGraphic from './ProjectGraphic.astro';
+import type { CurrentProject } from '../data/profile';
+
+interface Props {
+  project: CurrentProject;
+  index: number;
+}
+
+const { project, index } = Astro.props;
+const plateNumber = String(index + 1).padStart(2, '0');
+---
+
+<article class="specimen-plate flex flex-col">
+  <!-- Compact Architectural Header Strip -->
+  <div class="flex items-center justify-between gap-2 border-b border-[var(--color-rule)] bg-[var(--color-mineral-alt)] px-[13px] py-[5.5px] font-mono text-[10px] uppercase tracking-[0.06em]">
+    <span class="inline-flex items-center gap-[7px] font-medium text-[var(--color-ink)] shrink-0">
+      <span aria-hidden="true" class="inline-block h-[5.5px] w-[5.5px] bg-[var(--color-accent)]" />
+      ACTIVE {plateNumber}
+    </span>
+    <span class="text-[var(--color-meta)] truncate">{project.category}</span>
+  </div>
+
+  <!-- Compact 2-Column SVG Banner -->
+  <ProjectGraphic theme={project.theme} category={project.category} variant="banner" />
+
+  <!-- Compact Content Body -->
+  <div class="px-[15px] pt-[11px] pb-[12px] flex-1 flex flex-col justify-between gap-[9px]">
+    <div>
+      <h3 class="text-[0.97rem] font-semibold leading-[1.28] tracking-[-0.015em] text-[var(--color-ink)]">
+        {project.title}
+      </h3>
+      <p class="mt-[5px] text-[0.835rem] leading-[1.54] text-[var(--color-prose)]">
+        {project.summarySegments?.length ? (
+          project.summarySegments.map((seg) =>
+            seg.emphasis === 'strong' ? (
+              <strong class="hl-strong">{seg.text}</strong>
+            ) : seg.emphasis === 'underline' ? (
+              <span class="hl-u">{seg.text}</span>
+            ) : (
+              seg.text
+            )
+          )
+        ) : (
+          project.summary
+        )}
+      </p>
+    </div>
+    <div class="flex flex-wrap gap-[6px] pt-[2px]">
+      {project.tags.map((tag) => (
+        <span class="border border-[var(--color-rule)] bg-[var(--color-mineral)] px-[7px] py-[2px] font-mono text-[9.5px] uppercase tracking-[0.04em] text-[var(--color-prose)]">
+          {tag}
+        </span>
+      ))}
+    </div>
+  </div>
+</article>

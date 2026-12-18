@@ -1,0 +1,437 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CurrentWorkCard from '../components/CurrentWorkCard.astro';
+import PublicationCard from '../components/PublicationCard.astro';
+import { profile, researchThemes, currentWork, education, experience } from '../data/profile';
+import { publications } from '../data/publications';
+
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+
+const headshotSrc = `${base}${profile.headshot.replace(/^\//, '')}`;
+const currentYear = new Date().getFullYear();
+---
+
+<Layout
+  title={`${profile.name} — Machine Learning & Computational Genomics`}
+  description="Evan Trop is a PhD student in Machine Learning at Carnegie Mellon University building and evaluating foundation models for computational genomics."
+>
+  <!-- Deep Portrait-Pine Architectural Top Navigation Bar -->
+  <header class="sticky top-0 z-30 border-b border-[var(--color-accent-mid)]/45 bg-[var(--color-accent-dark)]/96 backdrop-blur-sm">
+    <nav
+      aria-label="Primary"
+      class="mx-auto flex h-12 max-w-[920px] items-center justify-between gap-2 sm:gap-4 px-3.5 sm:px-8"
+    >
+      <a
+        href="#about"
+        class="inline-flex items-center gap-1.5 sm:gap-2.5 text-[var(--color-panel)] hover:text-[var(--color-accent-tint)] transition-colors shrink-0"
+      >
+        <span
+          aria-hidden="true"
+          class="inline-flex h-3 w-3 sm:h-3.5 sm:w-3.5 items-center justify-center border border-[var(--color-accent-soft)]/70 bg-[var(--color-accent)]"
+        >
+          <span class="h-1 w-1 sm:h-1.5 sm:w-1.5 bg-[var(--color-panel)]" />
+        </span>
+        <span class="font-mono text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.07em] sm:tracking-[0.12em]">
+          {profile.name}
+        </span>
+      </a>
+
+      <!-- Subtle instrument gauge hairline -->
+      <div aria-hidden="true" class="hidden lg:flex flex-1 items-center gap-2 px-4">
+        <span class="h-1.5 w-1.5 bg-[var(--color-accent-soft)]" />
+        <span class="h-px flex-1 bg-[var(--color-accent-soft)]/35" />
+        <span class="h-1 w-1 bg-[var(--color-accent-soft)]/80" />
+        <span class="h-1 w-1 bg-[var(--color-accent-soft)]/40" />
+        <span class="h-px w-8 bg-[var(--color-accent-soft)]/35" />
+        <span class="h-2 w-px bg-[var(--color-accent-soft)]/75" />
+        <span class="h-px w-4 bg-[var(--color-accent-soft)]/35" />
+      </div>
+
+      <!-- Numbered Monospace Navigation -->
+      <div class="flex items-center gap-2.5 sm:gap-5 font-mono text-[9.5px] sm:text-[10.5px] uppercase tracking-[0.03em] sm:tracking-[0.07em] text-[var(--color-panel)]/90">
+        <a href="#about" class="hover:text-white transition-colors whitespace-nowrap">
+          <span class="hidden sm:inline text-[var(--color-accent-soft)]">01 / </span>About
+        </a>
+        <a href="#research" class="hover:text-white transition-colors whitespace-nowrap">
+          <span class="hidden sm:inline text-[var(--color-accent-soft)]">02 / </span>Research
+        </a>
+        <a href="#publications" class="hover:text-white transition-colors whitespace-nowrap">
+          <span class="hidden sm:inline text-[var(--color-accent-soft)]">03 / </span><span class="sm:hidden">Pubs</span><span class="hidden sm:inline">Publications</span>
+        </a>
+        <a href="#background" class="hover:text-white transition-colors whitespace-nowrap">
+          <span class="hidden sm:inline text-[var(--color-accent-soft)]">04 / </span><span class="sm:hidden">CV</span><span class="hidden sm:inline">Background</span>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="mx-auto max-w-[920px] px-5 sm:px-8 pt-4 pb-12">
+    <!-- Section 01: Unified Architectural Hero & Folded About Dossier -->
+    <section id="about">
+      <div class="border border-[var(--color-rule)] border-t-[3px] border-t-[var(--color-accent)] bg-[var(--color-panel)]">
+        <!-- Top Zone: Name, Affiliation, Action Links + Portrait -->
+        <div class="grid grid-cols-[1fr_76px] sm:grid-cols-[1fr_102px] items-center gap-x-4 sm:gap-x-[22px] gap-y-3 sm:gap-y-0 px-[18px] sm:px-[22px] pt-[15px] pb-[14px]">
+          <div class="min-w-0">
+            <h1 class="text-[1.95rem] sm:text-[2.38rem] font-light leading-[1.02] tracking-[-0.035em] text-[var(--color-ink)]">
+              {profile.name}
+            </h1>
+            <p class="mt-[5px] sm:mt-[6px] text-[0.86rem] sm:text-[0.93rem] leading-[1.42] sm:leading-[1.45] text-[var(--color-prose)]">
+              PhD Student, Machine Learning Department<span class="mx-[5px] text-[var(--color-accent-rule)]">·</span>Carnegie Mellon University
+            </p>
+          </div>
+
+          <!-- Proportionate Compact Portrait -->
+          <div class="sm:row-span-2 self-center shrink-0 w-[76px] h-[76px] sm:w-[102px] sm:h-[102px] overflow-hidden border border-[var(--color-accent)]/60 bg-[var(--color-accent-dark)]">
+            <img
+              src={headshotSrc}
+              alt={`Portrait of ${profile.name}`}
+              width="102"
+              height="102"
+              class="block w-full h-full object-cover object-top"
+            />
+          </div>
+
+          <div class="col-span-2 sm:col-span-1 sm:mt-[12px] flex flex-wrap items-center gap-[7px]">
+            {profile.links.map((item, idx) => {
+              if (item.isEmail) {
+                return (
+                  <button
+                    type="button"
+                    data-email-user={profile.emailUser}
+                    data-email-domain={profile.emailDomain}
+                    data-email-display={profile.emailDisplay}
+                    title={`Copy ${profile.emailDisplay}`}
+                    class={idx === 0 ? 'arch-action-primary arch-action-sm cursor-pointer' : 'arch-action arch-action-sm cursor-pointer'}
+                  >
+                    <span data-email-label>{item.label}</span>
+                    <span aria-hidden="true" data-email-icon class="text-[10px] leading-none">↗</span>
+                  </button>
+                );
+              }
+              const href = item.isLocalAsset && item.href
+                ? `${base}${item.href.replace(/^\//, '')}`
+                : item.href;
+              return (
+                <a
+                  href={href}
+                  target={item.external ? '_blank' : undefined}
+                  rel={item.external ? 'noopener noreferrer' : undefined}
+                  class={idx === 0 ? 'arch-action-primary arch-action-sm' : 'arch-action arch-action-sm'}
+                >
+                  <span>{item.label}</span>
+                  <span aria-hidden="true" class="text-[10px] leading-none">↗</span>
+                </a>
+              );
+            })}
+          </div>
+        </div>
+
+        <!-- Bottom Zone: Folded High-Signal 2-Sentence Bio -->
+        <div class="border-t border-[var(--color-rule)] px-[18px] sm:px-[22px] pt-[11px] pb-[13px]">
+          <div class="mb-[7px] flex items-center gap-[10px] font-mono text-[10px] uppercase tracking-[0.09em] text-[var(--color-meta)]">
+            <span class="shrink-0 font-medium text-[var(--color-ink)]">
+              <span class="font-medium text-[var(--color-accent)]">01</span> / ABOUT
+            </span>
+            <span aria-hidden="true" class="h-px flex-1 bg-[var(--color-rule)]" />
+            <span aria-hidden="true" class="h-[5.5px] w-[5.5px] shrink-0 bg-[var(--color-accent)]" />
+            <span aria-hidden="true" class="hidden sm:block h-px w-[28px] shrink-0 bg-[var(--color-rule)]" />
+            <span class="shrink-0 font-medium text-[var(--color-meta)]">
+              <span class="sm:hidden">ML &amp; Genomics</span>
+              <span class="hidden sm:inline">{profile.aboutTagline}</span>
+            </span>
+          </div>
+
+          <p class="max-w-[84ch] text-[0.905rem] leading-[1.58] text-[var(--color-prose)]">
+            I am a <strong class="hl-strong">2nd-year PhD student</strong> in{' '}
+            <a
+              href={profile.department.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="arch-link"
+            >{profile.department.shortName}</a>, advised by{' '}
+            <a
+              href={profile.advisor.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="arch-link"
+            >{profile.advisor.name}</a>,{' '}
+            <span class="hl-u">building and evaluating foundation models for DNA sequence + multi-omics as well as single-cell transcriptomics</span>.
+            I was previously a <strong class="hl-strong">Research Engineer at InstaDeep</strong> (Boston)
+            developing genomic language models including Nucleotide Transformer and AgroNT.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 02: Airy 2-Zone Research Interests & Current Work -->
+    <section id="research" class="mt-[18px] border-t border-[var(--color-rule-strong)] pt-[14px]">
+      <div class="mb-[11px]">
+        <p class="font-mono text-[10.5px] uppercase leading-[1.3] tracking-[0.09em] text-[var(--color-meta)]">
+          <span class="font-medium text-[var(--color-accent)]">02</span> / Research
+        </p>
+        <h2 class="mt-[2px] text-[1.42rem] font-light leading-[1.15] tracking-[-0.025em] text-[var(--color-ink)]">
+          Research Interests &amp; Current Work
+        </h2>
+      </div>
+
+      <!-- Zone 2A: Grouped Current Focus (1/3) + Future Directions (2/3) Hairline Strip -->
+      <div class="grid grid-cols-1 md:grid-cols-3 border-y border-[var(--color-rule)] divide-y md:divide-y-0 md:divide-x divide-[var(--color-rule)]">
+        {/* Current Focus (1/3) */}
+        {researchThemes
+          .filter((theme) => theme.horizon === 'current')
+          .map((theme) => (
+            <div class="py-[10px] md:pt-[10px] md:pb-[11px] md:pr-[18px]">
+              <div class="flex items-center gap-[7px] font-mono text-[9.5px] font-medium uppercase tracking-[0.08em] text-[var(--color-accent-dark)]">
+                <span aria-hidden="true" class="inline-block h-[5.5px] w-[5.5px] bg-[var(--color-accent)]" />
+                <span>Current Focus</span>
+              </div>
+              <h3 class="mt-[4px] text-[0.89rem] font-semibold leading-[1.28] tracking-[-0.015em] text-[var(--color-ink)]">
+                {theme.title}
+              </h3>
+              <p class="mt-[4px] text-[0.82rem] leading-[1.52] text-[var(--color-prose)]">
+                {theme.segments.map((seg) =>
+                  seg.emphasis === 'strong' ? (
+                    <strong class="hl-strong">{seg.text}</strong>
+                  ) : seg.emphasis === 'underline' ? (
+                    <span class="hl-u">{seg.text}</span>
+                  ) : (
+                    seg.text
+                  )
+                )}
+              </p>
+            </div>
+          ))}
+
+        {/* Future Directions (2/3 shared header with two clean columns) */}
+        <div class="md:col-span-2 py-[10px] md:pt-[10px] md:pb-[11px] md:pl-[18px]">
+          <div class="flex items-center gap-[7px] font-mono text-[9.5px] font-medium uppercase tracking-[0.08em] text-[var(--color-meta)]">
+            <span aria-hidden="true" class="inline-block h-[5.5px] w-[5.5px] border border-[var(--color-accent)] bg-transparent" />
+            <span>Future Directions</span>
+          </div>
+          <div class="mt-[4px] grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-6">
+            {researchThemes
+              .filter((theme) => theme.horizon === 'future')
+              .map((theme) => (
+                <div>
+                  <h3 class="text-[0.89rem] font-semibold leading-[1.28] tracking-[-0.015em] text-[var(--color-ink)]">
+                    {theme.title}
+                  </h3>
+                  <p class="mt-[4px] text-[0.82rem] leading-[1.52] text-[var(--color-prose)]">
+                    {theme.segments.map((seg) =>
+                      seg.emphasis === 'strong' ? (
+                        <strong class="hl-strong">{seg.text}</strong>
+                      ) : seg.emphasis === 'underline' ? (
+                        <span class="hl-u">{seg.text}</span>
+                      ) : (
+                        seg.text
+                      )
+                    )}
+                  </p>
+                </div>
+              ))}
+          </div>
+        </div>
+      </div>
+
+      <!-- Zone 2B: Side-by-Side 2-Column Active Research Directions -->
+      <div class="mt-[13px]">
+        <div class="mb-[9px] flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.08em] text-[var(--color-meta)]">
+          <span class="shrink-0 font-medium text-[var(--color-ink)]">02.1 / What I’m working on</span>
+          <span aria-hidden="true" class="h-px flex-1 bg-[var(--color-rule)]" />
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {currentWork.map((project, idx) => (
+            <CurrentWorkCard project={project} index={idx} />
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 03: Compact Horizontal Publications List -->
+    <section id="publications" class="mt-[52px] space-y-5 border-t border-[var(--color-rule-strong)] pt-7">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div class="space-y-1">
+          <p class="font-mono text-[10.5px] uppercase tracking-[0.09em] text-[var(--color-meta)]">
+            <span class="text-[var(--color-accent)] font-medium">03</span> / Publications
+          </p>
+          <h2 class="text-[1.45rem] sm:text-[1.65rem] font-light leading-[1.15] tracking-[-0.025em] text-[var(--color-ink)]">
+            Research &amp; Publications
+          </h2>
+          <p class="text-[0.85rem] text-[var(--color-meta)]">
+            Asterisks (<span class="font-mono text-[var(--color-ink)]">*</span>) denote equal contribution.
+          </p>
+        </div>
+        <a
+          href="https://scholar.google.com/citations?user=u3xwY0sAAAAJ&hl=en"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="arch-action arch-action-sm"
+        >
+          <span>Google Scholar Profile</span>
+          <span aria-hidden="true" class="text-[10px] leading-none">↗</span>
+        </a>
+      </div>
+
+      <!-- Unified Architectural Publications Ledger -->
+      <div class="border border-[var(--color-rule)] bg-[var(--color-panel)] divide-y divide-[var(--color-rule)]">
+        {publications.map((pub, idx) => (
+          <PublicationCard publication={pub} index={idx} />
+        ))}
+      </div>
+    </section>
+
+    <!-- Section 04: Compact Background Ledger -->
+    <section id="background" class="mt-10 sm:mt-12 space-y-5 border-t border-[var(--color-rule-strong)] pt-7">
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <div class="space-y-1">
+          <p class="font-mono text-[10.5px] uppercase tracking-[0.09em] text-[var(--color-meta)]">
+            <span class="text-[var(--color-accent)] font-medium">04</span> / Background
+          </p>
+          <h2 class="text-[1.45rem] sm:text-[1.65rem] font-light leading-[1.15] tracking-[-0.025em] text-[var(--color-ink)]">
+            Education &amp; Experience
+          </h2>
+        </div>
+        <p class="font-mono text-[10px] uppercase tracking-[0.08em] text-[var(--color-meta)]">
+          Curriculum Vitae Overview
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 border border-[var(--color-rule)] bg-[var(--color-panel)]">
+        <!-- Education Column -->
+        <div class="border-b md:border-b-0 md:border-r border-[var(--color-rule)]">
+          <div class="border-b border-[var(--color-rule)] bg-[var(--color-mineral-alt)] px-4 py-2 font-mono text-[10.5px] uppercase tracking-[0.08em] text-[var(--color-ink)]">
+            <span class="text-[var(--color-accent)] font-medium">04.1</span> / Education
+          </div>
+          <ol class="divide-y divide-[var(--color-rule)]">
+            {education.map((item) => (
+              <li class="px-4 py-3 space-y-0.5">
+                <div class="flex items-center gap-2 font-mono text-[10.5px] text-[var(--color-meta)]">
+                  <span aria-hidden="true" class="inline-block h-1.5 w-1.5 bg-[var(--color-accent)]" />
+                  <span>{item.period}</span>
+                </div>
+                <p class="text-[0.92rem] font-medium text-[var(--color-ink)] leading-snug">
+                  {item.role}
+                </p>
+                <p class="text-[0.83rem] text-[var(--color-prose)]">
+                  {item.organization} · {item.location}
+                  {item.detail && <span class="text-[var(--color-meta)]"> · {item.detail}</span>}
+                </p>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        <!-- Research & Industry Experience Column -->
+        <div>
+          <div class="border-b border-[var(--color-rule)] bg-[var(--color-mineral-alt)] px-4 py-2 font-mono text-[10.5px] uppercase tracking-[0.08em] text-[var(--color-ink)]">
+            <span class="text-[var(--color-accent)] font-medium">04.2</span> / Research &amp; Industry Experience
+          </div>
+          <ol class="divide-y divide-[var(--color-rule)]">
+            {experience.map((item) => (
+              <li class="px-4 py-3 space-y-0.5">
+                <div class="flex items-center gap-2 font-mono text-[10.5px] text-[var(--color-meta)]">
+                  <span aria-hidden="true" class="inline-block h-1.5 w-1.5 bg-[var(--color-ink)]" />
+                  <span>{item.period}</span>
+                </div>
+                <p class="text-[0.92rem] font-medium text-[var(--color-ink)] leading-snug">
+                  {item.role}
+                </p>
+                <p class="text-[0.83rem] text-[var(--color-prose)]">
+                  {item.organization} · {item.location}
+                </p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Deep Portrait-Pine Architectural Footer -->
+  <footer class="border-t border-[var(--color-accent-mid)]/45 bg-[var(--color-accent-dark)]">
+    <div class="mx-auto flex max-w-[920px] flex-wrap items-center justify-between gap-4 px-5 sm:px-8 py-5 font-mono text-[10.5px] uppercase tracking-[0.08em] text-[var(--color-accent-tint)]/80">
+      <span>&copy; {currentYear} {profile.name} · {profile.location}</span>
+      <span aria-hidden="true" class="hidden sm:block h-px flex-1 bg-[var(--color-accent-soft)]/30 mx-4" />
+      <button
+        type="button"
+        data-email-user={profile.emailUser}
+        data-email-domain={profile.emailDomain}
+        data-email-display={profile.emailDisplay}
+        title={`Copy ${profile.emailDisplay}`}
+        class="inline-flex items-center gap-1.5 text-[var(--color-panel)] hover:text-[var(--color-accent-tint)] transition-colors normal-case tracking-[0.04em] cursor-pointer"
+      >
+        <span data-email-label>{profile.emailDisplay}</span>
+        <span aria-hidden="true" data-email-icon>↗</span>
+      </button>
+    </div>
+  </footer>
+
+  <script is:inline>
+    (function () {
+      function copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+        }
+        return fallbackCopy(text);
+      }
+      function fallbackCopy(text) {
+        try {
+          const el = document.createElement('textarea');
+          el.value = text;
+          el.setAttribute('readonly', '');
+          el.style.position = 'fixed';
+          el.style.opacity = '0';
+          document.body.appendChild(el);
+          el.select();
+          document.execCommand('copy');
+          document.body.removeChild(el);
+          return Promise.resolve();
+        } catch {
+          return Promise.reject();
+        }
+      }
+      document.querySelectorAll('[data-email-user]').forEach((el) => {
+        const user = el.getAttribute('data-email-user');
+        const domain = el.getAttribute('data-email-domain');
+        const display = el.getAttribute('data-email-display') || '';
+        const labelEl = el.querySelector('[data-email-label]');
+        const iconEl = el.querySelector('[data-email-icon]');
+        if (!user || !domain || !labelEl) return;
+        const address = [user, domain].join(String.fromCharCode(64));
+        const originalLabel = labelEl.textContent;
+        const originalIcon = iconEl ? iconEl.textContent : '';
+        let timer;
+        el.addEventListener('click', (e) => {
+          e.preventDefault();
+          copyText(address).finally(() => {
+            labelEl.textContent = originalLabel === display
+              ? 'copied · ' + display
+              : 'Copied · ' + display;
+            if (iconEl) iconEl.textContent = '✓';
+            clearTimeout(timer);
+            timer = setTimeout(() => {
+              labelEl.textContent = originalLabel;
+              if (iconEl) iconEl.textContent = originalIcon;
+            }, 2400);
+          });
+        });
+      });
+
+      document.querySelectorAll('[data-summary-toggle]').forEach((btn) => {
+        const targetId = btn.getAttribute('data-summary-toggle');
+        const panel = targetId ? document.getElementById(targetId) : null;
+        const labelEl = btn.querySelector('[data-toggle-label]');
+        if (!panel) return;
+        btn.addEventListener('click', () => {
+          const isOpen = btn.getAttribute('aria-expanded') === 'true';
+          const next = !isOpen;
+          btn.setAttribute('aria-expanded', String(next));
+          panel.hidden = !next;
+          if (labelEl) labelEl.textContent = next ? 'Hide Summary' : 'Summary';
+        });
+      });
+    })();
+  </script>
+</Layout>
