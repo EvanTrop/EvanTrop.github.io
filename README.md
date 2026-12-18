@@ -1,33 +1,54 @@
-# Evan Trop — Personal Research Website
+# Evan Trop — Personal Website
 
-Personal academic and research website built with [Astro](https://astro.build/) and Tailwind CSS, designed for automatic zero-downtime deployment to GitHub Pages.
+Source code for [evantrop.github.io](https://evantrop.github.io), built with [Astro](https://astro.build/) and [Tailwind CSS](https://tailwindcss.com/).
+
+## Requirements
+
+- Node.js 22+ (matches `.github/workflows/deploy.yml`)
 
 ## Local Development
 
 ```bash
 npm install
-npm run dev
+npm run dev       # Start local dev server with hot reload
 ```
 
-Build and preview the production static output:
+Verify the production build locally before pushing:
 
 ```bash
-npm run build
-npm run preview
+npm run build     # Compile static site into ./dist
+npm run preview   # Serve ./dist locally
 ```
 
-## Updating Content
+## Project Structure
 
-- **Bio, research interests, current work, and timeline**: edit `src/data/profile.ts`
-- **Publications, summaries, and links**: edit `src/data/publications.ts`
-- **Headshot**: replace `public/images/headshot.jpg`
-- **CV PDF**: drop your PDF at `public/cv.pdf` and uncomment the `CV (PDF)` link in `src/data/profile.ts`
-- **Custom paper figures**: add an image under `public/images/` and set `image: 'images/your-figure.png'` on any entry in `src/data/publications.ts` to replace its default SVG header graphic
+```text
+.
+├── .github/workflows/deploy.yml   # Builds ./dist and deploys on push to main
+├── public/
+│   ├── images/headshot.jpg        # Profile photo
+│   └── favicon.svg                # Site icon
+├── src/
+│   ├── components/
+│   │   ├── CurrentWorkCard.astro  # Active research project cards
+│   │   ├── ProjectGraphic.astro   # Custom SVG thumbnails & banners
+│   │   └── PublicationCard.astro  # Publication rows + collapsible summaries
+│   ├── data/
+│   │   ├── profile.ts             # Bio, email, research themes, current work, timeline
+│   │   ├── publications.ts        # Publications list, summaries, and external links
+│   │   └── types.ts               # Shared SVG theme union type
+│   ├── layouts/Layout.astro       # HTML shell, metadata, and Google Fonts
+│   ├── pages/index.astro          # Main single-page layout and client interactions
+│   └── styles/global.css          # Theme color tokens and utility classes
+└── astro.config.mjs               # Static build & GitHub Pages base configuration
+```
 
-## Deploying to `EvanTrop.github.io` (Zero-Downtime)
+## Updating Content & Styling
 
-This repo includes `.github/workflows/deploy.yml`, which automatically builds and atomically swaps the live GitHub Pages deployment on every push to `main`:
-
-1. To serve the site at **`https://evantrop.github.io`**, rename the GitHub repository to **`EvanTrop.github.io`** (if kept as `personal-website`, it will automatically build with base `/personal-website` and serve at `https://evantrop.github.io/personal-website/`).
-2. In your GitHub repository go to **Settings → Pages → Build and deployment → Source** and select **GitHub Actions**.
-3. Push to `main`. GitHub Actions will build `./dist` and deploy atomically with zero downtime—if a build ever fails, the existing live site remains untouched.
+- **Bio, research themes, current work, and timeline**: edit `src/data/profile.ts`. Inline text highlights use `emphasis: 'strong'` or `'underline'` in `TextSegment` arrays.
+- **Email address**: stored split across `emailUser`, `emailDomain`, and `emailDisplay` in `src/data/profile.ts` so no raw address appears in static HTML; clicking the Email buttons assembles and copies the address in JavaScript.
+- **Publications**: edit `src/data/publications.ts`. Each entry's `summary` is collapsed by default behind the `Summary` toggle.
+- **Headshot**: replace `public/images/headshot.jpg`.
+- **CV / Resume PDF**: place the file at `public/cv.pdf` and uncomment the `CV (PDF)` link in `src/data/profile.ts`.
+- **Custom paper figures**: add an image under `public/images/` and set `image: 'images/your-figure.png'` on an entry in `src/data/publications.ts` to replace its default SVG thumbnail in `src/components/ProjectGraphic.astro`.
+- **Colors & typography**: edit CSS custom properties under `@theme` in `src/styles/global.css`.
