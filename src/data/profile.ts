@@ -10,25 +10,15 @@ export interface SocialLink {
   isLocalAsset?: boolean;
 }
 
-export interface TextSegment {
-  text: string;
-  emphasis?: 'strong' | 'underline';
-}
-
-export interface ResearchTheme {
-  label: string;
-  horizon: 'current' | 'future';
-  title: string;
-  segments: TextSegment[];
-}
-
 export interface CurrentProject {
   title: string;
   theme: GraphicTheme;
-  category: string;
   summary: string;
-  summarySegments: TextSegment[];
-  tags: string[];
+}
+
+export interface FutureDirection {
+  title: string;
+  summary: string;
 }
 
 export interface TimelineEntry {
@@ -41,7 +31,7 @@ export interface TimelineEntry {
 
 export const profile = {
   name: 'Evan Trop',
-  headline: 'PhD Student, Machine Learning Department · Carnegie Mellon University',
+  headline: 'PhD student in Machine Learning · Carnegie Mellon University',
   location: 'Pittsburgh, PA',
   emailUser: 'etrop',
   emailDomain: 'cs.cmu.edu',
@@ -56,11 +46,8 @@ export const profile = {
     url: 'https://www.ml.cmu.edu/',
   },
   headshot: 'images/headshot.jpg',
-  aboutTagline: 'ML & Computational Genomics · Pittsburgh, PA',
-  aboutParagraphs: [
-    'I am a 2nd-year PhD student in CMU MLD, advised by Jian Ma, building and evaluating foundation models for DNA sequence + multi-omics as well as single-cell transcriptomics.',
+  previousWork:
     'I was previously a Research Engineer at InstaDeep (Boston) developing genomic language models including Nucleotide Transformer and AgroNT.',
-  ],
   links: [
     { label: 'Email', isEmail: true },
     {
@@ -79,75 +66,31 @@ export const profile = {
   ] as SocialLink[],
 };
 
-export const researchThemes: ResearchTheme[] = [
+export const currentWork: CurrentProject[] = [
   {
-    label: 'Current Focus',
-    horizon: 'current',
-    title: 'Multimodal & Single-Cell Genomics',
-    segments: [
-      { text: 'Modeling the genome across ' },
-      { text: 'sequence, structure, and function', emphasis: 'underline' },
-      { text: ', alongside ' },
-      { text: 'single-cell', emphasis: 'strong' },
-      { text: ' models.' },
-    ],
+    title: 'Multimodal genomic modeling',
+    theme: 'multimodal-fm',
+    summary:
+      'Integrating sequence, structure, and function in a unified model to learn adaptive representations of genomic regions across biological contexts.',
   },
   {
-    label: 'Future Direction',
-    horizon: 'future',
-    title: 'Reasoning Models + Lab Automation',
-    segments: [
-      { text: 'Connecting ' },
-      { text: 'reasoning models to automated labs', emphasis: 'underline' },
-      { text: ' to accelerate biological ' },
-      { text: 'hypothesis generation', emphasis: 'strong' },
-      { text: '.' },
-    ],
-  },
-  {
-    label: 'Future Direction',
-    horizon: 'future',
-    title: 'Synthetic Biological Data',
-    segments: [
-      { text: 'Leveraging ' },
-      { text: 'synthetic data', emphasis: 'underline' },
-      { text: ' to overcome noise and scale limits in ' },
-      { text: 'biological foundation models', emphasis: 'strong' },
-      { text: '.' },
-    ],
+    title: 'Large-scale genomic syntax across evolution',
+    theme: 'genome-evolution',
+    summary:
+      'Modeling genome syntax across species to uncover principles of genome organization conserved over evolutionary timescales.',
   },
 ];
 
-export const currentWork: CurrentProject[] = [
+export const futureDirections: FutureDirection[] = [
   {
-    title: 'Multimodal Genomic Modeling',
-    theme: 'multimodal-fm',
-    category: 'Multimodal Genomics',
+    title: 'Reasoning models & lab automation',
     summary:
-      'Developing a multimodal model integrating sequence, structure, and function to learn adaptive representations of genomic regions across diverse biological contexts.',
-    summarySegments: [
-      { text: 'Developing a ' },
-      { text: 'multimodal model', emphasis: 'strong' },
-      { text: ' integrating ' },
-      { text: 'sequence, structure, and function', emphasis: 'underline' },
-      { text: ' to learn adaptive representations of genomic regions across diverse biological contexts.' },
-    ],
-    tags: ['Sequence', 'Structure', 'Function'],
+      'Connecting reasoning models to automated lab environments for experimental design and accelerated hypothesis generation.',
   },
   {
-    title: 'Large-Scale Genomic Syntax Across Evolution',
-    theme: 'genome-evolution',
-    category: 'Comparative Genomics',
+    title: 'Synthetic biological data',
     summary:
-      'Modeling large-scale genome syntax across multiple species to learn conserved principles of genome organization over evolutionary timescales.',
-    summarySegments: [
-      { text: 'Modeling ' },
-      { text: 'large-scale genome syntax across multiple species', emphasis: 'underline' },
-      { text: ' to learn ' },
-      { text: 'conserved principles of genome organization', emphasis: 'strong' },
-      { text: ' over evolutionary timescales.' },
-    ],
-    tags: ['Multi-Species', 'Evolution', 'Genome Syntax'],
+      'Leveraging synthetic data to strengthen biological foundation models when experimental measurements are noisy or limited.',
   },
 ];
 

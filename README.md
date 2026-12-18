@@ -27,14 +27,15 @@ npm run preview   # Serve ./dist locally
 ├── .github/workflows/deploy.yml   # Builds ./dist and deploys on push to main
 ├── public/
 │   ├── images/headshot.jpg        # Profile photo
-│   └── favicon.svg                # Site icon
+│   ├── images/og-card.png         # 1200×630 Open Graph / Twitter social preview
+│   ├── favicon.svg                # ET monogram icon (+ favicon-32.png, apple-touch-icon.png)
 ├── src/
 │   ├── components/
 │   │   ├── CurrentWorkCard.astro  # Active research project cards
 │   │   ├── ProjectGraphic.astro   # Custom SVG thumbnails & banners
 │   │   └── PublicationCard.astro  # Publication rows + collapsible summaries
 │   ├── data/
-│   │   ├── profile.ts             # Bio, email, research themes, current work, timeline
+│   │   ├── profile.ts             # Bio, email, current work, future directions, timeline
 │   │   ├── publications.ts        # Publications list, summaries, and external links
 │   │   └── types.ts               # Shared SVG theme union type
 │   ├── layouts/Layout.astro       # HTML shell, metadata, and Google Fonts
@@ -45,7 +46,7 @@ npm run preview   # Serve ./dist locally
 
 ## Updating Content & Styling
 
-- **Bio, research themes, current work, and timeline**: edit `src/data/profile.ts`. Inline text highlights use `emphasis: 'strong'` or `'underline'` in `TextSegment` arrays.
+- **Bio, current work, future directions, and timeline**: edit `src/data/profile.ts` (and the hero intro paragraph in `src/pages/index.astro`).
 - **Email address**: stored split across `emailUser`, `emailDomain`, and `emailDisplay` in `src/data/profile.ts` so no raw address appears in static HTML; clicking the Email buttons assembles and copies the address in JavaScript.
 - **Publications**: edit `src/data/publications.ts`. Each entry's `summary` is collapsed by default behind the `Summary` toggle.
 - **Headshot**: replace `public/images/headshot.jpg`.
